@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin:0;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  color:white;
+  font-family: 'Segoe UI', sans-serif;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* biar ga belang */
+body::after {
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity:0.15;
+  pointer-events:none;
+}
+
+/* intro */
+.container {
+  margin-top:140px;
+  animation: fadeIn 2s ease;
+}
+
+.fade-out {
+  animation: fadeOut 1s forwards;
+}
+
+h2 {
+  font-weight:300;
+  opacity:0.8;
+}
+
+button {
+  padding:12px 24px;
+  border-radius:20px;
+  border:none;
+  background:rgba(255,255,255,0.1);
+  color:white;
+  margin-top:20px;
+  backdrop-filter: blur(10px);
+}
+
+/* popup */
+#popup {
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  justify-content:center;
+  align-items:center;
+}
+
+.box {
+  background:rgba(2,6,23,0.85);
+  padding:25px;
+  border-radius:20px;
+  width:280px;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 1s ease;
+}
+
+#text {
+  min-height:60px;
+  line-height:1.5;
+}
+
+/* stars */
+.star {
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  opacity:0.6;
+  animation: blink 2s infinite alternate;
+}
+
+@keyframes blink {
+  from {opacity:0.2;}
+  to {opacity:1;}
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeOut {
+  from {opacity:1; transform:translateY(0);}
+  to {opacity:0; transform:translateY(-20px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="container" id="intro">
+  <h2>padahal niatku mau biarin aja sampe 2 hari, eh malah ada pesan masuk duluan...</h2>
+  <button onclick="start()">klik aja, xixi</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup">
+  <div class="box">
+    <p id="text"></p>
+    <button onclick="next()">lanjut</button>
+  </div>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/8l9t0k.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let data = [
+"aku kan udah bilang yaa...",
+"aku sukaaaaa...",
+"aku juga udah kasi tau lewat screen capture dari rc temenku.",
+"aku udah bilang, kalo misal dia balik ya aku mau dia...",
+"dan itu sebenernya udah jadi jawaban dong.",
+"jujur, aku agak jengkel yaa hhhh.",
+"jadi, biar kamu yakin nih.",
+"ini beneran, serius banget, aku bilang...",
+"iya, aku mau." 
+];
+
+let i = 0;
+
+/* typing effect */
+function typeText(text, element){
+  element.innerHTML = "";
+  let index = 0;
+
+  function type(){
+    if(index < text.length){
+      element.innerHTML += text.charAt(index);
+      index++;
+      setTimeout(type, 40);
+    }
+  }
+  type();
+}
+
+function start(){
+  let intro = document.getElementById("intro");
+
+  /* fade out intro */
+  intro.classList.add("fade-out");
+
+  setTimeout(() => {
+    intro.style.display = "none";
+  }, 1000);
+
+  /* munculin popup */
+  setTimeout(() => {
+    document.getElementById("popup").style.display = "flex";
+    typeText(data[0], document.getElementById("text"));
+  }, 600);
+
+  /* play music */
+  let music = document.getElementById("music");
+  music.play().catch(() => {});
+}
+
+function next(){
+  i++;
+  if(i < data.length){
+    typeText(data[i], document.getElementById("text"));
+  } else {
+    typeText("itu jawabanku.", document.getElementById("text"));
+  }
+}
+
+/* stars */
+for(let s=0; s<60; s++){
+  let star = document.createElement("div");
+  star.className = "star";
+
+  let x = Math.random()*100;
+  let y = Math.random()*100;
+
+  star.style.left = x + "vw";
+  star.style.top = y + "vh";
+
+  document.body.appendChild(star);
+
+  animateStar(star, y);
+}
+
+function animateStar(star, y){
+  let speed = Math.random()*0.02;
+
+  function move(){
+    y += speed;
+    if(y > 100) y = 0;
+    star.style.top = y + "vh";
+    requestAnimationFrame(move);
+  }
+  move();
+}
+</script>
+
+</body>
+</html>
